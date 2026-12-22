@@ -1,0 +1,639 @@
+@import "tailwindcss";
+
+/* ============================================================
+   CERTIFICATE BASE (A4 LANDSCAPE — 297mm × 210mm)
+   ============================================================ */
+.cert-page {
+  width: 297mm;
+  height: 210mm;
+  position: relative;
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
+  transform: scale(0.68);
+  transform-origin: top center;
+  margin-bottom: -60mm;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.cert-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.cert-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 30mm;
+  position: relative;
+  z-index: 10;
+}
+
+/* ============================================================
+   TEMPLATE 1 — OBE WORKSHOP (DIAGONAL BACKGROUND + RIBBONS)
+   ============================================================ */
+.workshop-bg {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(0, 0, 0, 0.02) 10px,
+      rgba(0, 0, 0, 0.02) 12px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(0, 0, 0, 0.02) 10px,
+      rgba(0, 0, 0, 0.02) 12px
+    ),
+    white;
+}
+
+/* Corner Geometric Shapes — Workshop */
+.corner-shape {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 1;
+}
+
+.corner-shape.top-left {
+  top: 0;
+  left: 0;
+  width: 45mm;
+  height: 45mm;
+  background: #1e3a8a;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.corner-shape.top-left::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42mm;
+  height: 42mm;
+  background: #d4af37;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.corner-shape.top-left::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38mm;
+  height: 38mm;
+  background: white;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.corner-shape.top-right {
+  top: 0;
+  right: 0;
+  width: 45mm;
+  height: 45mm;
+  background: #1e3a8a;
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+}
+.corner-shape.top-right::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 42mm;
+  height: 42mm;
+  background: #d4af37;
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+}
+.corner-shape.top-right::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 38mm;
+  height: 38mm;
+  background: white;
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+}
+
+.corner-shape.bottom-left {
+  bottom: 0;
+  left: 0;
+  width: 45mm;
+  height: 45mm;
+  background: #1e3a8a;
+  clip-path: polygon(0 100%, 100% 100%, 0 0);
+}
+.corner-shape.bottom-left::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 42mm;
+  height: 42mm;
+  background: #d4af37;
+  clip-path: polygon(0 100%, 100% 100%, 0 0);
+}
+.corner-shape.bottom-left::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 38mm;
+  height: 38mm;
+  background: white;
+  clip-path: polygon(0 100%, 100% 100%, 0 0);
+}
+
+.corner-shape.bottom-right {
+  bottom: 0;
+  right: 0;
+  width: 45mm;
+  height: 45mm;
+  background: #1e3a8a;
+  clip-path: polygon(100% 100%, 0 100%, 100% 0);
+}
+.corner-shape.bottom-right::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 42mm;
+  height: 42mm;
+  background: #d4af37;
+  clip-path: polygon(100% 100%, 0 100%, 100% 0);
+}
+.corner-shape.bottom-right::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 38mm;
+  height: 38mm;
+  background: white;
+  clip-path: polygon(100% 100%, 0 100%, 100% 0);
+}
+
+/* Ribbon Bars — Workshop */
+.ribbon {
+  width: 100%;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+}
+.ribbon-top { height: 20mm; }
+.ribbon-bottom { height: 20mm; margin-top: auto; }
+
+.ribbon-top .ribbon-navy {
+  height: 10mm;
+  background: #1e3a8a;
+  width: 100%;
+}
+.ribbon-top .ribbon-gold-thick {
+  height: 3mm;
+  background: #d4af37;
+  width: 100%;
+}
+.ribbon-top .ribbon-gold-thin {
+  height: 1.5mm;
+  background: #d4af37;
+  width: 100%;
+  margin-top: 1mm;
+}
+
+.ribbon-bottom .ribbon-gold-thin {
+  height: 1.5mm;
+  background: #d4af37;
+  width: 100%;
+  margin-bottom: 1mm;
+}
+.ribbon-bottom .ribbon-gold-thick {
+  height: 3mm;
+  background: #d4af37;
+  width: 100%;
+}
+.ribbon-bottom .ribbon-navy {
+  height: 10mm;
+  background: #1e3a8a;
+  width: 100%;
+}
+
+/* ============================================================
+   COMMON HEADER / TITLE / RECIPIENT / FOOTER (Workshop)
+   ============================================================ */
+.cert-header {
+  text-align: center;
+  margin-top: 8mm;
+  margin-bottom: 2mm;
+}
+.cert-logo {
+  height: 20mm;
+  width: auto;
+  margin-bottom: 2mm;
+}
+.uni-name {
+  font-size: 2em;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 0.5mm;
+  line-height: 1;
+  color: #1e3a8a;
+}
+.uni-line2 {
+  font-size: 0.7em;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #333;
+}
+.uni-line3 {
+  font-size: 0.7em;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #333;
+}
+.uni-line4 {
+  font-size: 0.65em;
+  margin-top: 0.5mm;
+  color: #333;
+}
+.uni-line5 {
+  font-size: 0.65em;
+  color: #333;
+}
+.tagline {
+  font-size: 0.6em;
+  color: #d4af37;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-top: 1mm;
+}
+.school-name {
+  font-size: 1em;
+  font-weight: 600;
+  margin: 4mm 0 2mm 0;
+  color: #333;
+}
+
+.cert-title-section {
+  text-align: center;
+  margin: 2mm 0;
+}
+.cert-title {
+  font-size: 3.2em;
+  font-weight: bold;
+  letter-spacing: 10px;
+  margin: 0;
+  line-height: 1;
+  color: #1e3a8a;
+}
+.cert-subtitle {
+  font-size: 1.4em;
+  color: #333;
+  margin-top: 0.5mm;
+}
+
+.recipient-section {
+  text-align: center;
+  max-width: 200mm;
+  margin: 0 auto;
+}
+.lead-line {
+  font-size: 0.95em;
+  margin-bottom: 1.5mm;
+  color: #333;
+}
+.recipient-name {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #1e3a8a;
+  margin: 1.5mm 0;
+  padding-bottom: 0.5mm;
+  display: inline-block;
+}
+.recipient-name.dotted {
+  border-bottom: 2px dotted #333;
+}
+.body-text {
+  font-size: 0.85em;
+  line-height: 1.4;
+  text-align: center;
+  margin-top: 2mm;
+  color: #333;
+  max-width: 190mm;
+}
+
+/* Workshop Footer */
+.cert-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: auto;
+  padding: 0 5mm 8mm 5mm;
+}
+.date-place {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+}
+.date-block, .place-block {
+  display: flex;
+  gap: 1mm;
+  font-size: 0.85em;
+  color: #333;
+}
+.label { font-weight: 600; }
+
+.signatures {
+  display: flex;
+  gap: 30mm;
+}
+.signatures.three-sigs { gap: 15mm; }
+
+.signature {
+  text-align: center;
+  min-width: 40mm;
+}
+.sig-line {
+  width: 100%;
+  height: 1px;
+  background: #333;
+  margin-bottom: 1mm;
+}
+.sig-name {
+  font-weight: 600;
+  font-size: 0.85em;
+  color: #333;
+}
+.sig-role {
+  font-size: 0.75em;
+  color: #666;
+}
+
+/* ============================================================
+   TEMPLATE 2 — MANAGEMENT / YIPFGF (EXACT SCREENSHOT MATCH)
+   ============================================================ */
+.cert-page.management-bg {
+  background: #eef1f6;
+  position: relative;
+}
+
+.mgmt-svg-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mgmt-content-wrapper {
+  position: absolute;
+  /* Matches the white panel inside the SVG: x=65, y=62, w=993, h=670 */
+  left: 65px;
+  top: 62px;
+  width: 993px;
+  height: 670px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 14px 50px 18px;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Header lockup */
+.mgmt-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 2px;
+}
+.mgmt-logo {
+  height: 86px;
+  width: auto;
+  object-fit: contain;
+}
+.mgmt-wordmark {
+  text-align: left;
+  line-height: 1.05;
+  color: #1e3f7c;
+}
+.mgmt-wm1 {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+.mgmt-wm2 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+.mgmt-wm3 {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.1;
+}
+.mgmt-wm4 {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+.mgmt-wm5 {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+.mgmt-tagline {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-top: 3px;
+  color: #1e3f7c;
+}
+
+.mgmt-school {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+}
+
+/* Gold divider with diamond */
+.mgmt-divider {
+  width: 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+.mgmt-divider-line {
+  flex: 1;
+  height: 1px;
+  background: #c59b27;
+}
+.mgmt-diamond {
+  width: 7px;
+  height: 7px;
+  background: #c59b27;
+  transform: rotate(45deg);
+}
+
+/* CERTIFICATE title */
+.mgmt-cert-title {
+  margin: 4px 0 0;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 66px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+.mgmt-cert-subtitle {
+  font-size: 28px;
+  font-weight: 700;
+  color: #222;
+  margin-top: 2px;
+}
+
+.mgmt-program-title {
+  margin-top: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #222;
+}
+.mgmt-program-sub {
+  font-size: 17px;
+  font-weight: 700;
+  color: #222;
+  margin-top: 2px;
+}
+
+.mgmt-lead {
+  margin-top: 16px;
+  font-size: 17px;
+  color: #222;
+}
+
+/* Dotted name underline */
+.mgmt-name-dotted {
+  width: 86%;
+  margin-top: 8px;
+  border-bottom: 1.5px dotted #333;
+  padding-bottom: 4px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #111;
+}
+.mgmt-name-dotted span {
+  min-height: 28px;
+  display: inline-block;
+}
+
+.mgmt-participation {
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: #222;
+  max-width: 88%;
+}
+
+/* Date / Place */
+.mgmt-meta {
+  width: 100%;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding-left: 10px;
+  font-size: 17px;
+  color: #111;
+}
+.mgmt-meta strong { font-weight: 700; }
+
+/* 3 signatures */
+.mgmt-sigs {
+  width: 100%;
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px 6px;
+  box-sizing: border-box;
+}
+.mgmt-sig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 220px;
+}
+.mgmt-sig-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+}
+.mgmt-sig-role {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  margin-top: 1px;
+}
+
+/* ============================================================
+   PRINT — EXACT A4 LANDSCAPE
+   ============================================================ */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .cert-page {
+    transform: none !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    width: 297mm !important;
+    height: 210mm !important;
+  }
+
+  .cert-page:last-child {
+    page-break-after: avoid;
+  }
+}
+
+/* Screen preview adjustments */
+@media screen {
+  .cert-page {
+    margin-bottom: -65mm;
+  }
+}
