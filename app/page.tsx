@@ -7,7 +7,6 @@ import { loadCert, saveCert, clearCert, fileToDataUrl } from "@/lib/storage";
 import { parseExcel, ExcelData } from "@/lib/excel";
 import * as XLSX from "xlsx";
 
-
 export default function Home() {
   const [certData, setCertData] = useState<CertData>(defaultCert);
   const [recipientName, setRecipientName] = useState("John Doe");
@@ -89,14 +88,8 @@ export default function Home() {
     window.print();
   };
 
-    const handleDownloadTemplate = () => {
-    const data = [
-      ["Name"],
-      ["John Doe"],
-      ["Jane Smith"],
-      ["Amit Patil"],
-      ["Priya Deshmukh"],
-    ];
+  const handleDownloadTemplate = () => {
+    const data = [["Name"],["John Doe"],["Jane Smith"],["Amit Patil"],["Priya Deshmukh"]];
     const worksheet = XLSX.utils.aoa_to_sheet(data);
     worksheet["!cols"] = [{ wch: 35 }];
     const workbook = XLSX.utils.book_new();
@@ -104,6 +97,38 @@ export default function Home() {
     XLSX.writeFile(workbook, "certificate-names-template.xlsx");
   };
 
+  const [templateName, setTemplateName] = useState("");
+  const [savedTemplates, setSavedTemplates] = useState<{name:string; data:CertData}[]>([]);
+  useEffect(() => {
+    try { setSavedTemplates(JSON.parse(localStorage.getItem("savedTemplates") || "[]")); } catch {}
+  }, []);
+  const persistTemplates = (list:{name:string; data:CertData}[]) => {
+    setSavedTemplates(list);
+    localStorage.setItem("savedTemplates", JSON.stringify(list));
+  };
+  const handleSaveTemplate = () => {
+    const name = templateName.trim() || "My Template " + (savedTemplates.length + 1);
+    persistTemplates([...savedTemplates.filter(t => t.name !== name), { name, data: certData }]);
+    setTemplateName("");
+    alert("Template save ho gaya: " + name);
+  };
+  const handleDownloadTemplateFile = () => {
+    const blob = new Blob([JSON.stringify(certData, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = (templateName.trim() || "my-template") + ".json";
+    a.click();
+  };
+  const handleImportTemplate = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      const merged = { ...defaultCert, ...data, template: "custom" as TemplateId };
+      setCertData(merged); saveCert(merged);
+      alert("Template load ho gaya");
+    } catch { alert("Ye template file sahi nahi hai"); }
+  };
 
   const prevName = () => {
     if (currentIndex > 0) {
@@ -127,7 +152,6 @@ export default function Home() {
   };
 
   return (
-    // <div className="min-h-screen bg-gray-100 p-4">
     <div className="min-h-screen bg-gray-100 p-4 print:p-0 print:bg-white print:min-h-0">
       {/* Top Bar */}
       <div className="no-print bg-white rounded-lg shadow-md p-4 mb-4 flex flex-wrap gap-4 items-center justify-between">
@@ -179,7 +203,89 @@ export default function Home() {
             >
               Management / YIPFGF
             </button>
+            <button
+              onClick={() => updateCertData({ template: "custom" as TemplateId })}
+              className={`flex-1 py-2 px-4 rounded border ${
+                certData.template === "custom"
+                  ? "bg-blue-600 text-white border-blue-600"
+                  : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
+              }`}
+            >
+              My Builder
+            </button>
           </div>
+
+          {certData.template === "custom" && (
+            <div className="mb-4 border border-purple-300 bg-purple-50 rounded-lg p-3 space-y-3">
+              <h3 className="font-bold text-purple-800">Template Builder</h3>
+              <div>
+                <label className="block text-sm font-medium mb-1">Border Style</label>
+                <select value={certData.borderStyle} onChange={(e) => updateCertData({ borderStyle: e.target.value })} className="w-full border rounded p-2">
+                  <option value="gold">Gold Double Frame</option>
+                  <option value="corner">Corner Design</option>
+                  <option value="ribbon">Top-Bottom Ribbon</option>
+                  <option value="none">No Border</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Background</label>
+                <select value={certData.bgStyle} onChange={(e) => updateCertData({ bgStyle: e.target.value })} className="w-full border rounded p-2">
+                  <option value="white">White</option>
+                  <option value="stripes">Halka Design (Stripes)</option>
+                  <option value="tint">Cream Tint</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Second Color (gold wala)</label>
+                <input type="color" value={certData.accent2} onChange={(e) => updateCertData({ accent2: e.target.value })} className="w-full h-10 cursor-pointer" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Signature Kitne?</label>
+                <select value={certData.sigCount} onChange={(e) => updateCertData({ sigCount: parseInt(e.target.value) })} className="w-full border rounded p-2">
+                  <option value={1}>1 Signature</option>
+                  <option value={2}>2 Signature</option>
+                  <option value={3}>3 Signature</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Logo Size: {certData.logoSize}mm</label>
+                <input type="range" min="10" max="30" value={certData.logoSize} onChange={(e) => updateCertData({ logoSize: parseInt(e.target.value) })} className="w-full" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Logo Jagah</label>
+                <select value={certData.logoAlign} onChange={(e) => updateCertData({ logoAlign: e.target.value })} className="w-full border rounded p-2">
+                  <option value="center">Center</option>
+                  <option value="left">Left</option>
+                  <option value="right">Right</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Title Size: {certData.titleScale}%</label>
+                <input type="range" min="60" max="140" step="5" value={certData.titleScale} onChange={(e) => updateCertData({ titleScale: parseInt(e.target.value) })} className="w-full" />
+              </div>
+              <div className="border-t border-purple-200 pt-3 space-y-2">
+                <input type="text" placeholder="Template ka naam, jaise Seminar 2026" value={templateName} onChange={(e) => setTemplateName(e.target.value)} className="w-full border rounded p-2 text-sm" />
+                <button onClick={handleSaveTemplate} className="w-full bg-purple-600 text-white py-2 rounded hover:bg-purple-700 font-medium">Save Template (Browser me)</button>
+                <button onClick={handleDownloadTemplateFile} className="w-full bg-white border border-purple-600 text-purple-700 py-2 rounded hover:bg-purple-100 font-medium">Download Template File</button>
+                <label className="block w-full text-center bg-white border border-gray-400 text-gray-700 py-2 rounded hover:bg-gray-50 font-medium cursor-pointer">
+                  Import Template File
+                  <input type="file" accept=".json" onChange={handleImportTemplate} className="hidden" />
+                </label>
+                {savedTemplates.length > 0 && (
+                  <div className="space-y-1">
+                    <div className="text-sm font-semibold">Saved Templates:</div>
+                    {savedTemplates.map((t) => (
+                      <div key={t.name} className="flex gap-2 items-center bg-white border rounded p-2">
+                        <span className="flex-1 text-sm font-medium">{t.name}</span>
+                        <button onClick={() => { const d = { ...defaultCert, ...t.data }; setCertData(d); saveCert(d); }} className="text-sm bg-blue-600 text-white px-3 py-1 rounded">Load</button>
+                        <button onClick={() => persistTemplates(savedTemplates.filter(x => x.name !== t.name))} className="text-sm bg-red-600 text-white px-3 py-1 rounded">Delete</button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
 
           {/* Logo Upload */}
           <div className="mb-4">
@@ -470,14 +576,8 @@ export default function Home() {
               className="hidden"
             />
           </div>
-                    <button
-            onClick={handleDownloadTemplate}
-            className="w-full mb-4 bg-green-600 text-white py-2 rounded hover:bg-green-700 font-medium"
-          >
-            Download Excel Template
-          </button>
 
-
+          <button onClick={handleDownloadTemplate} className="w-full mb-4 bg-green-600 text-white py-2 rounded hover:bg-green-700 font-medium">Download Excel Template</button>
           {/* Column Selector */}
           {excelData && excelData.columns.length > 0 && (
             <div className="mb-4">
@@ -577,10 +677,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* 
-      Preview Area */}
-      
-      {/* <div className="bg-gray-200 p-4 rounded-lg overflow-x-auto"> */}
+      {/* Preview Area */}
       <div className="bg-gray-200 p-4 rounded-lg overflow-x-auto print:p-0 print:bg-white print:rounded-none print:overflow-visible">
         <h2 className="no-print text-lg font-bold mb-4 text-gray-800">Preview</h2>
         
