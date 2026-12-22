@@ -1,4 +1,4 @@
-components/Certificate.tsx"use client";
+"use client";
 
 import { CertData } from "@/lib/types";
 
