@@ -109,7 +109,8 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-4">
+    // <div className="min-h-screen bg-gray-100 p-4">
+    <div className="min-h-screen bg-gray-100 p-4 print:p-0 print:bg-white print:min-h-0">
       {/* Top Bar */}
       <div className="no-print bg-white rounded-lg shadow-md p-4 mb-4 flex flex-wrap gap-4 items-center justify-between">
         <h1 className="text-2xl font-bold text-gray-800">DYP Certificate Generator</h1>
@@ -551,8 +552,11 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Preview Area */}
-      <div className="bg-gray-200 p-4 rounded-lg overflow-x-auto">
+      {/* 
+      Preview Area */}
+      
+      {/* <div className="bg-gray-200 p-4 rounded-lg overflow-x-auto"> */}
+      <div className="bg-gray-200 p-4 rounded-lg overflow-x-auto print:p-0 print:bg-white print:rounded-none print:overflow-visible">
         <h2 className="no-print text-lg font-bold mb-4 text-gray-800">Preview</h2>
         
         {bulkMode && names.length > 0 ? (
