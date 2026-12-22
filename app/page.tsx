@@ -5,6 +5,8 @@ import Certificate from "@/components/Certificate";
 import { CertData, defaultCert, TemplateId } from "@/lib/types";
 import { loadCert, saveCert, clearCert, fileToDataUrl } from "@/lib/storage";
 import { parseExcel, ExcelData } from "@/lib/excel";
+import * as XLSX from "xlsx";
+
 
 export default function Home() {
   const [certData, setCertData] = useState<CertData>(defaultCert);
@@ -86,6 +88,22 @@ export default function Home() {
   const handlePrint = () => {
     window.print();
   };
+
+    const handleDownloadTemplate = () => {
+    const data = [
+      ["Name"],
+      ["John Doe"],
+      ["Jane Smith"],
+      ["Amit Patil"],
+      ["Priya Deshmukh"],
+    ];
+    const worksheet = XLSX.utils.aoa_to_sheet(data);
+    worksheet["!cols"] = [{ wch: 35 }];
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Names");
+    XLSX.writeFile(workbook, "certificate-names-template.xlsx");
+  };
+
 
   const prevName = () => {
     if (currentIndex > 0) {
@@ -452,6 +470,13 @@ export default function Home() {
               className="hidden"
             />
           </div>
+                    <button
+            onClick={handleDownloadTemplate}
+            className="w-full mb-4 bg-green-600 text-white py-2 rounded hover:bg-green-700 font-medium"
+          >
+            Download Excel Template
+          </button>
+
 
           {/* Column Selector */}
           {excelData && excelData.columns.length > 0 && (
@@ -560,15 +585,15 @@ export default function Home() {
         <h2 className="no-print text-lg font-bold mb-4 text-gray-800">Preview</h2>
         
         {bulkMode && names.length > 0 ? (
-          <div className="space-y-4">
+          <div className="space-y-4 print:space-y-0">
             {names.map((name, index) => (
-              <div key={index} className="flex justify-center">
+              <div key={index} className="flex justify-center print:block">
                 <Certificate data={certData} recipientName={name} />
               </div>
             ))}
           </div>
         ) : (
-          <div className="flex justify-center">
+          <div className="flex justify-center print:block">
             <Certificate data={certData} recipientName={recipientName} />
           </div>
         )}
