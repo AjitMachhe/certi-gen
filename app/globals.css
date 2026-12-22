@@ -13,4 +13,42 @@
 .body-text{margin-top:13px;font-size:16.5px;line-height:1.5;max-width:850px}
 .cert-footer{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end}.date-place{text-align:left;font-size:16px;line-height:1.6}.date-place.left{align-self:flex-start;margin-top:14px}
 .signatures{display:flex;gap:60px}.signatures.three{width:100%;justify-content:space-between;gap:20px;margin-top:auto}.signature{min-width:200px;text-align:center}.sig-name{font-size:15px;font-weight:700}.sig-role{font-size:13px;font-weight:600;margin-top:2px}
-@media print{@page{size:A4 landscape;margin:0}body{margin:0}.no-print{display:none!important}.cert-page{transform:none!important;margin:0!important;box-shadow:none!important;page-break-after:always}}
+/* Print Styles */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 297mm;
+    height: auto;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .cert-page {
+    transform: none !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    width: 297mm !important;
+    height: 209mm !important;
+    overflow: hidden !important;
+    page-break-inside: avoid;
+    page-break-after: always;
+    break-inside: avoid;
+    break-after: page;
+  }
+
+  .cert-page:last-child {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+}
+/* @media print{@page{size:A4 landscape;margin:0}body{margin:0}.no-print{display:none!important}.cert-page{transform:none!important;margin:0!important;box-shadow:none!important;page-break-after:always}} */
